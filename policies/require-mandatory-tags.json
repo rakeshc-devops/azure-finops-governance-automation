@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "displayName": "Require Environment and CostCenter tags on Landing Zone resources",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces FinOps tagging across NonProd (dev, tst, qa) and Prod (prod1, prod2) subscriptions.",
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          { "field": "tags['Environment']", "exists": "false" },
+          { "field": "tags['CostCenter']", "exists": "false" }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}
